@@ -4,7 +4,7 @@
 
 SmartSort habe ich für mein IHK-Abschlussprojekt in C# gebaut. Damit kann ich Dateien nach eigenen Regeln in Ordner sortieren. Die Regeln stehen in einer JSON-Datei und können zum Beispiel die Endung, den Dateinamen oder den eingebetteten Text einer PDF prüfen.
 
-SmartSort läuft standardmäßig im Dry-Run. Ich sehe im Protokoll, wo jede Datei landen würde. Beim echten Verschieben bekommt die neue Datei eine Nummer im Namen, wenn im Ziel schon eine gleichnamige Datei liegt.
+SmartSort läuft standardmäßig im Dry-Run. Im Protokoll sehe ich, welche Regel und Kategorie SmartSort für jede Datei gewählt hat. Beim echten Verschieben bekommt die neue Datei eine Nummer im Namen, wenn im Ziel schon eine gleichnamige Datei liegt.
 
 ## Download v2.0.0
 
@@ -24,9 +24,26 @@ dotnet build SmartSorter.sln -c Release --no-restore --warnaserror
 dotnet test SmartSorter.sln -c Release --no-build --no-restore
 ```
 
-1. Einen Ordner `Inbox` anlegen und die synthetische [Beispielrechnung](examples/rechnung-demo.pdf) und [Beispielnotiz](examples/notiz-demo.txt) hineinkopieren.
-2. `dotnet run --project SmartSorter/SmartSort.csproj -c Release --no-build` ausführen und die geplanten Ziele prüfen.
-3. Zum Verschieben den Befehl um `-- --DryRun false` ergänzen. Die Rechnung landet in `Sorted/Rechnungen`, die Notiz in `Sorted/_Uncategorized`.
+Für die Demo habe ich die [Beispielrechnung](examples/rechnung-demo.pdf) und die [Beispielnotiz](examples/notiz-demo.txt) verwendet. Ich wollte vor dem Verschieben sehen, welche Regel greift. Wenn im Ziel schon eine gleichnamige Datei liegt, soll sie erhalten bleiben.
+
+Die folgenden Befehle sind für eine frische Arbeitskopie gedacht, direkt nach dem Build oben:
+
+```sh
+mkdir -p Inbox Sorted/Rechnungen
+cp examples/rechnung-demo.pdf examples/notiz-demo.txt Inbox/
+cp examples/rechnung-demo.pdf Sorted/Rechnungen/
+dotnet run --project SmartSorter/SmartSort.csproj -c Release --no-build
+dotnet run --project SmartSorter/SmartSort.csproj -c Release --no-build -- --DryRun false
+```
+
+Hier sind die beiden Zusammenfassungen aus meinem Lauf, ohne Zeitstempel:
+
+```text
+Processing completed; Discovered=2; Moved=0; Simulated=2; Failed=0
+Processing completed; Discovered=2; Moved=2; Simulated=0; Failed=0
+```
+
+Nach der Vorschau lagen beide Dateien noch in `Inbox`. Beim zweiten Lauf blieb die vorhandene `Sorted/Rechnungen/rechnung-demo.pdf` erhalten. SmartSort verschob die neue Rechnung als `Sorted/Rechnungen/rechnung-demo (1).pdf` und die Notiz nach `Sorted/_Uncategorized/notiz-demo.txt`.
 
 Relative Pfade beziehen sich auf das Arbeitsverzeichnis. [Pfade und Grenzwerte](SmartSorter/appsettings.json) · [Beispielregeln](SmartSorter/App/Configuration/rules.json)
 
