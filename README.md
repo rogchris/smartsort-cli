@@ -2,9 +2,9 @@
 
 [English](README.en.md)
 
-SmartSort ist ein Kommandozeilenprogramm in C#, das lokale Dateien nach JSON-Regeln in Ordner sortiert. Regeln können Dateiendungen, Dateinamen und eingebetteten PDF-Text auswerten. Das Programm ist aus meinem IHK-Projekt entstanden.
+SmartSort habe ich für mein IHK-Abschlussprojekt in C# gebaut. Damit kann ich Dateien nach eigenen Regeln in Ordner sortieren. Die Regeln stehen in einer JSON-Datei und können zum Beispiel die Endung, den Dateinamen oder den eingebetteten Text einer PDF prüfen.
 
-Die Vorschau (Dry-Run) ist standardmäßig aktiv. Sie protokolliert die geplanten Ziele und lässt die Quelldateien an Ort und Stelle. Beim Verschieben erhält eine Datei bei einem Namenskonflikt einen nummerierten Namen. Die vorhandene Datei bleibt erhalten.
+SmartSort läuft standardmäßig im Dry-Run. Ich sehe im Protokoll, wo jede Datei landen würde. Beim echten Verschieben bekommt die neue Datei eine Nummer im Namen, wenn im Ziel schon eine gleichnamige Datei liegt.
 
 ## Download v2.0.0
 
